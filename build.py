@@ -81,8 +81,8 @@ ORG = {
     "logo": BASE + "/favicon.png",
     "email": SITE["email"],
     "telephone": SITE["phone"],
-    "address": {"@type": "PostalAddress", "addressLocality": SITE["city"],
-                "addressRegion": SITE["region"], "addressCountry": "CL"},
+    "address": {"@type": "PostalAddress", "addressRegion": SITE["region"], "addressCountry": "CL"},
+    "areaServed": {"@type": "Country", "name": "Chile"},
     "sameAs": SITE["same_as"],
     "parentOrganization": {"@type": "Organization", "name": "Contador APR", "url": "https://www.contadorapr.cl/"},
 }
@@ -221,7 +221,7 @@ def fill_blocks(body, posts, news):
     return body
 
 
-WA_ART = "https://wa.me/56940144218?text=Hola%2C%20le%C3%AD%20una%20gu%C3%ADa%20en%20nexoapr.cl%20y%20quiero%20conocer%20el%20sistema."
+WA_ART = "https://wa.me/56948009460?text=Hola%2C%20le%C3%AD%20una%20gu%C3%ADa%20en%20nexoapr.cl%20y%20quiero%20conocer%20el%20sistema."
 
 
 def build():
