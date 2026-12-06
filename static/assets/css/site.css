@@ -364,3 +364,16 @@ p{line-height:1.6}
   body.page-home .one__legal{display:block}
 }
 .one__legal{display:none;margin-top:18px;font-size:12px;color:#9fb6d6}.one__legal a{color:#c9dcf3}
+
+/* Isidro da la bienvenida y ofrece atender consultas (06-12-2026). */
+.isidro{position:fixed;right:88px;bottom:22px;z-index:79;display:flex;align-items:flex-end;gap:6px;max-width:360px;opacity:0;transform:translateY(12px);transition:opacity .25s,transform .25s}
+.isidro.is-in{opacity:1;transform:none}
+.isidro__img{width:96px;height:160px;flex:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.isidro__msg{background:#fff;color:#0f2346;border-radius:16px 16px 16px 4px;padding:14px 16px;box-shadow:0 14px 34px rgba(7,31,67,.28);font-size:14px;line-height:1.45;margin-bottom:80px}
+.isidro__msg p{margin:0 0 10px}
+.isidro__acts{display:flex;flex-direction:column;gap:6px}
+.isidro__btn{display:block;text-align:center;font-weight:800;font-size:13px;padding:8px 10px;border-radius:10px;background:#eef4fd;color:#0b5fc6;text-decoration:none}
+.isidro__btn--wa{background:#25d366;color:#fff}
+.isidro__close{position:absolute;top:-10px;right:-10px;width:26px;height:26px;border-radius:50%;border:0;background:#0b2447;color:#fff;font-size:16px;line-height:1;cursor:pointer}
+@media(max-width:620px){.isidro{right:76px;left:10px;bottom:14px;max-width:none}.isidro__img{width:56px;height:94px}.isidro__msg{font-size:13px;margin-bottom:40px}}
+@media(prefers-reduced-motion:reduce){.isidro{transition:none}}
