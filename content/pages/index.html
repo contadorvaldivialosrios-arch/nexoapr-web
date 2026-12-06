@@ -37,237 +37,41 @@ nav: home
       <ul class="one__chips" aria-label="Características">
         <li>100% web</li><li>Boletas por WhatsApp y correo</li><li>Facturación electrónica</li><li>Informe DOH</li><li>Migramos sus datos</li>
       </ul>
+      <p class="one__legal"><a href="/p/como-funciona.html">Cómo funciona</a> · <a href="/p/como-funciona.html#planes">Planes</a> · <a href="/p/privacidad.html">Privacidad</a> · Desarrollado por <a href="https://www.contadorapr.cl/">Contador APR</a></p>
     </div>
 
     <figure class="demo">
       <!-- Panel de ejemplo hecho en HTML/CSS: comité y cifras ficticias, redondas a propósito. No usar datos de comités reales. -->
       <div class="laptop"><div class="laptop__screen">
-      <div class="demo__win" role="img" aria-label="Panel de ejemplo de NexoAPR para el Comité APR Ejemplo, con datos ficticios: recaudado del mes 4.000.000 pesos, 20 socios con deuda, saldo banco 10.000.000 pesos y 180 de 200 lecturas ingresadas.">
-        <div class="demo__top" aria-hidden="true">
-          <span class="demo__dots"><span></span><span></span><span></span></span>
-          <span class="demo__brand">Nexo<b>APR</b></span>
-          <span class="demo__org">Comité APR Ejemplo</span>
-          <span class="demo__per">Noviembre</span>
-        </div>
-        <div class="demo__body" aria-hidden="true">
-          <ul class="demo__side">
-            <li class="is-on">Inicio</li><li>Socios</li><li>Lecturas</li><li>Boletas</li><li>Caja</li><li>Cobranza</li><li>Banco</li><li>Contabilidad</li>
-          </ul>
-          <div class="demo__main">
-            <div class="demo__kpis">
-              <div class="demo__kpi demo__kpi--ok"><span class="demo__k">Recaudado del mes</span><strong>$4.000.000</strong><small>160 boletas pagadas</small></div>
-              <div class="demo__kpi demo__kpi--warn"><span class="demo__k">Socios con deuda</span><strong>20</strong><small>de 200 socios</small></div>
-              <div class="demo__kpi"><span class="demo__k">Saldo banco</span><strong>$10.000.000</strong><small>Conciliado al día</small></div>
-              <div class="demo__kpi"><span class="demo__k">Lecturas ingresadas</span><strong>180<em> / 200</em></strong><span class="demo__prog"><span style="width:90%"></span></span></div>
-            </div>
-            <div class="demo__chart">
-              <p class="demo__ct">Recaudación por mes</p>
-              <ol class="demo__bars">
-              <li style="--h:75%"><span class="demo__val">$3,0 M</span><span class="demo__bar"></span><span class="demo__mes">Jun</span></li>
-              <li style="--h:87.5%"><span class="demo__val">$3,5 M</span><span class="demo__bar"></span><span class="demo__mes">Jul</span></li>
-              <li style="--h:75%"><span class="demo__val">$3,0 M</span><span class="demo__bar"></span><span class="demo__mes">Ago</span></li>
-              <li style="--h:87.5%"><span class="demo__val">$3,5 M</span><span class="demo__bar"></span><span class="demo__mes">Sep</span></li>
-              <li style="--h:87.5%"><span class="demo__val">$3,5 M</span><span class="demo__bar"></span><span class="demo__mes">Oct</span></li>
-              <li class="is-now" style="--h:100%"><span class="demo__val">$4,0 M</span><span class="demo__bar"></span><span class="demo__mes">Nov</span></li>
-              </ol>
-            </div>
-          </div>
-        </div>
+      <div class="nb" id="nb" aria-roledescription="carrusel" aria-label="Pantallas reales de NexoAPR con datos ficticios">
+        <img src="/assets/img/notebook/panel.webp" alt="NexoAPR: Panel de inicio del comité (datos ficticios)" width="1280" height="720" loading="eager" data-label="Panel de inicio del comité" class="is-on">
+        <img src="/assets/img/notebook/facturacion.webp" alt="NexoAPR: Facturación del mes (datos ficticios)" width="1280" height="720" loading="lazy" data-label="Facturación del mes">
+        <img src="/assets/img/notebook/lecturas.webp" alt="NexoAPR: Ruta de lectura con alerta de consumo (datos ficticios)" width="1280" height="720" loading="lazy" data-label="Ruta de lectura con alerta de consumo">
+        <img src="/assets/img/notebook/caja.webp" alt="NexoAPR: Caja diaria (datos ficticios)" width="1280" height="720" loading="lazy" data-label="Caja diaria">
+        <img src="/assets/img/notebook/morosidad.webp" alt="NexoAPR: Morosidad (datos ficticios)" width="1280" height="720" loading="lazy" data-label="Morosidad">
+        <img src="/assets/img/notebook/cuotas.webp" alt="NexoAPR: Convenios en cuotas (datos ficticios)" width="1280" height="720" loading="lazy" data-label="Convenios en cuotas">
+        <span class="nb__label" id="nb-label">Panel de inicio del comité</span>
       </div>
       </div><div class="laptop__base" aria-hidden="true"></div></div>
-      <figcaption>Imagen ilustrativa con datos de ejemplo</figcaption>
+      <figcaption>Pantallas reales de NexoAPR con datos ficticios</figcaption>
     </figure>
   </div>
 </section>
 
-<section class="sec" id="un-dia" aria-labelledby="un-dia-titulo">
-  <div class="sec__in">
-    <header class="sec__head">
-      <p class="sec__eyebrow">Un día con NexoAPR</p>
-      <h2 id="un-dia-titulo">De la lectura del medidor al informe DOH, sin volver a digitar nada</h2>
-      <p>Cada paso alimenta al siguiente. Lo que se registra una vez queda disponible para la boleta, la caja, el banco y la contabilidad.</p>
-    </header>
-    <ol class="day">
-      <li><span class="day__n">1</span><h3>Lectura</h3><p>El lector ingresa las lecturas del mes por ruta. El sistema avisa los consumos que no cuadran antes de facturar.</p></li>
-      <li><span class="day__n">2</span><h3>Boleta por WhatsApp o correo</h3><p>La boleta electrónica se calcula con la tarifa del comité, aplica el subsidio y suma la deuda anterior. Le llega al socio por WhatsApp o correo.</p></li>
-      <li><span class="day__n">3</span><h3>Pago en caja</h3><p>La secretaria recibe el pago, entrega el comprobante y al final del día cierra la caja con el detalle de lo recaudado.</p></li>
-      <li><span class="day__n">4</span><h3>Morosidad y convenios</h3><p>Quién debe y cuánto queda a la vista. Los convenios de pago se registran y se siguen cuota a cuota.</p></li>
-      <li><span class="day__n">5</span><h3>Banco</h3><p>Los depósitos y egresos se concilian contra los movimientos del banco, con su comprobante.</p></li>
-      <li><span class="day__n">6</span><h3>Contabilidad e informe DOH</h3><p>La operación se contabiliza por período. De ahí salen los libros, el balance de 8 columnas y el informe DOH.</p></li>
-    </ol>
-    <div class="mods">
-      <p class="mods__title">Lo que administra el comité en NexoAPR</p>
-      <ul>
-        <li>Socios y arranques</li><li>Lecturas</li><li>Facturación electrónica</li><li>Caja</li><li>Cobranza</li><li>Convenios</li><li>Banco</li><li>Compras e inventario</li><li>Contabilidad e informe DOH</li><li>Migración controlada</li>
-      </ul>
-      <a class="mods__link" href="/p/modulos.html">Ver todos los módulos</a>
-    </div>
-  </div>
-</section>
 
-<section class="sec sec--soft" id="capturas" aria-labelledby="capturas-titulo">
-  <div class="sec__in">
-    <header class="sec__head">
-      <p class="sec__eyebrow">Así se ve</p>
-      <h2 id="capturas-titulo">Pantallas simples, pensadas para la secretaria del comité</h2>
-    </header>
-    <!-- CAPTURAS PENDIENTES (datos ficticios) -->
-    <div class="shots">
-      <figure class="shot"><div class="shot__frame"><p>Captura de pantalla próximamente</p></div><figcaption>Ingreso de lecturas por ruta</figcaption></figure>
-      <figure class="shot"><div class="shot__frame"><p>Captura de pantalla próximamente</p></div><figcaption>Caja diaria y cierre</figcaption></figure>
-      <figure class="shot"><div class="shot__frame"><p>Captura de pantalla próximamente</p></div><figcaption>Morosidad y convenios de pago</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="migracion" aria-labelledby="migracion-titulo">
-  <div class="sec__in sec__two">
-    <header class="sec__head">
-      <p class="sec__eyebrow">Cambiarse es fácil</p>
-      <h2 id="migracion-titulo">Migramos todo. Su comité no parte de cero</h2>
-      <p>Traemos todos los datos de su sistema anterior: socios, deudas, convenios y lecturas. Trabajamos desde una copia, así que el sistema original del comité no se toca y sigue funcionando hasta que ustedes decidan el cambio.</p>
-      <a class="sec__btn" href="/p/migracion.html">Cómo es la migración, paso a paso</a>
-    </header>
-    <ul class="migra">
-      <li><strong>Desde una copia</strong><span>Nunca trabajamos sobre el sistema original del comité.</span></li>
-      <li><strong>Socios, deudas, convenios y lecturas</strong><span>Todo el historial que hoy tiene el comité pasa a NexoAPR.</span></li>
-      <li><strong>Prueba antes de confirmar</strong><span>Hacemos una carga de prueba y revisamos las diferencias con ustedes, una a una.</span></li>
-      <li><strong>Cuadrado contra el origen</strong><span>Al terminar verificamos que lo migrado coincide con lo que tenían.</span></li>
-    </ul>
-  </div>
-</section>
-
-<section class="sec sec--navy" id="planes" aria-labelledby="planes-titulo">
-  <div class="sec__in">
-    <header class="sec__head sec__head--light">
-      <p class="sec__eyebrow">Planes y consulta</p>
-      <h2 id="planes-titulo">Elija el plan según el tamaño de su comité</h2>
-      <p>El valor depende del tamaño del comité. Consúltelo sin compromiso y le respondemos a la brevedad.</p>
-    </header>
-    <div class="one__panel">
-      <div class="one__tabs" role="tablist" aria-label="Planes, consulta, links de interés y redes de NexoAPR">
-        <button role="tab" id="t-planes" aria-controls="p-planes" aria-selected="true" type="button">Planes</button>
-        <button role="tab" id="t-consulta" aria-controls="p-consulta" aria-selected="false" tabindex="-1" type="button">Consulta</button>
-        <button role="tab" id="t-links" aria-controls="p-links" aria-selected="false" tabindex="-1" type="button">Links de interés</button>
-        <button role="tab" id="t-redes" aria-controls="p-redes" aria-selected="false" tabindex="-1" type="button">Redes</button>
-      </div>
-
-      <div class="one__pane is-on" role="tabpanel" id="p-planes" aria-labelledby="t-planes">
-        <div class="one__plans">
-          <article class="plan">
-            <h3>Esencial</h3>
-            <p class="plan__for">Comités pequeños</p>
-            <ul><li>Socios, lecturas y facturación</li><li>Caja y cobranza</li><li>Boletas por correo</li></ul>
-            <button class="plan__btn" type="button" data-plan="Esencial">Consultar valor</button>
-          </article>
-          <article class="plan plan--star">
-            <p class="plan__badge">Más elegido</p>
-            <h3>Profesional</h3>
-            <p class="plan__for">Comités medianos</p>
-            <ul><li>Todo lo Esencial</li><li>Banco y contabilidad</li><li>Boletas por WhatsApp</li><li>Convenios de pago</li></ul>
-            <button class="plan__btn" type="button" data-plan="Profesional">Consultar valor</button>
-          </article>
-          <article class="plan">
-            <h3>Integral</h3>
-            <p class="plan__for">Comités grandes</p>
-            <ul><li>Todo lo Profesional</li><li>Informe DOH y balances</li><li>Contabilidad mensual con plan de cuentas DOH, F29, remuneraciones y rendición a la asamblea por la consultora <a href="https://www.contadorapr.cl/p/servicios.html">Contador APR</a></li></ul>
-            <button class="plan__btn" type="button" data-plan="Integral">Consultar valor</button>
-          </article>
-        </div>
-        <p class="one__note">Migramos sus datos desde su sistema actual. Valores según el tamaño del comité.</p>
-      </div>
-
-      <div class="one__pane" role="tabpanel" id="p-consulta" aria-labelledby="t-consulta" hidden>
-        <form class="one__form" id="consulta" novalidate>
-          <label>Nombre<input name="nombre" autocomplete="name" required></label>
-          <label>Comité o cooperativa<input name="comite" required></label>
-          <label>Teléfono / WhatsApp<input name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678" required></label>
-          <label>Correo (opcional)<input name="correo" type="email" autocomplete="email"></label>
-          <label class="one__wide">Plan de interés
-            <select name="plan"><option value="">Aún no sé</option><option>Esencial</option><option>Profesional</option><option>Integral</option></select>
-          </label>
-          <label class="one__wide">Consulta<textarea name="mensaje" rows="2" placeholder="Cuéntenos qué necesita su comité"></textarea></label>
-          <input class="one__trap" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="one__btn one__btn--primary one__wide" type="submit">Enviar consulta</button>
-          <p class="one__status one__wide" id="consulta-estado" role="status"></p>
-        </form>
-      </div>
-
-      <div class="one__pane" role="tabpanel" id="p-links" aria-labelledby="t-links" hidden>
-        <ul class="one__links">
-          <li><a href="https://www.bcn.cl/leychile/navegar?idNorma=1100197" rel="noopener" target="_blank">Ley 20.998 de Servicios Sanitarios Rurales<small>Biblioteca del Congreso Nacional</small></a></li>
-          <li><a href="https://www.bcn.cl/leychile/navegar?i=1150724" rel="noopener" target="_blank">Reglamento de la Ley 20.998 (Decreto 50)<small>Biblioteca del Congreso Nacional</small></a></li>
-          <li><a href="https://www.bcn.cl/leychile/navegar?idNorma=1194223" rel="noopener" target="_blank">Ley 21.581: exención de IVA a los SSR<small>Biblioteca del Congreso Nacional</small></a></li>
-          <li><a href="https://doh.mop.gob.cl/" rel="noopener" target="_blank">Dirección de Obras Hidráulicas (DOH)<small>Ministerio de Obras Públicas</small></a></li>
-          <li><a href="https://www.siss.gob.cl/" rel="noopener" target="_blank">Superintendencia de Servicios Sanitarios<small>SISS</small></a></li>
-          <li><a href="https://www.sii.cl/" rel="noopener" target="_blank">Servicio de Impuestos Internos<small>SII</small></a></li>
-          <li><a href="https://www.previred.com/" rel="noopener" target="_blank">Previred<small>Cotizaciones previsionales</small></a></li>
-          <li><a href="/blog/">Guías de gestión APR<small>NexoAPR</small></a></li>
-          <li><a href="https://www.contadorapr.cl/">Contador APR<small>Contabilidad y asesoría para comités</small></a></li>
-        </ul>
-      </div>
-      <div class="one__pane" role="tabpanel" id="p-redes" aria-labelledby="t-redes" hidden>
-        <div class="one__redes">
-          <div class="one__red">
-            <iframe data-src="https://www.youtube-nocookie.com/embed/videoseries?list=UUaDMz7VRTxdrQav7gaQvgYg" title="Videos del canal NexoAPR en YouTube" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
-            <a href="https://www.youtube.com/@NexoAPR?sub_confirmation=1" rel="noopener" target="_blank">YouTube: @NexoAPR <small>Videos de capacitación. Suscríbase.</small></a>
-          </div>
-          <div class="one__red">
-            <iframe data-src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fnexoapr&amp;tabs=timeline&amp;width=500&amp;height=230&amp;small_header=true&amp;adapt_container_width=true&amp;hide_cover=false&amp;show_facepile=true" title="Publicaciones de NexoAPR en Facebook" loading="lazy" scrolling="no" allow="encrypted-media"></iframe>
-            <a href="https://www.facebook.com/nexoapr" rel="noopener" target="_blank">Facebook: NexoAPR <small>Novedades, demostraciones y comentarios.</small></a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="preguntas" aria-labelledby="preguntas-titulo">
-  <div class="sec__in sec__narrow">
-    <header class="sec__head">
-      <p class="sec__eyebrow">Preguntas frecuentes</p>
-      <h2 id="preguntas-titulo">Lo que nos preguntan las directivas antes de cambiarse</h2>
-    </header>
-    <div class="faq capr-faq">
-      <details>
-        <summary>¿Y si no sabemos de computación?</summary>
-        <p>NexoAPR está pensado para la secretaria y la directiva, no para expertos. Las pantallas son simples y en la puesta en marcha le enseñamos a usarlo paso a paso. Si después aparece una duda, nos escribe por WhatsApp y le ayudamos.</p>
-      </details>
-      <details>
-        <summary>¿Qué pasa con nuestros datos actuales?</summary>
-        <p>Los migramos todos: socios, deudas, convenios y lecturas. Trabajamos desde una copia, sin tocar el sistema original del comité, y antes de confirmar revisamos con ustedes que todo cuadre.</p>
-      </details>
-      <details>
-        <summary>¿Funciona con mala señal?</summary>
-        <p>NexoAPR es un sistema web: se usa desde el navegador y necesita conexión a internet. No hay que instalar nada y funciona en el computador de la oficina, en un notebook o en el celular. Le recomendamos una conexión estable en la oficina del comité.</p>
-      </details>
-      <details>
-        <summary>¿Emite boletas electrónicas?</summary>
-        <p>Sí. NexoAPR emite las boletas electrónicas del comité y las envía al socio por WhatsApp o por correo.</p>
-      </details>
-      <details>
-        <summary>¿Cuánto cuesta?</summary>
-        <p>Depende del tamaño del comité y del plan. Escríbanos o pida una demostración y le enviamos el valor para su caso, sin compromiso.</p>
-      </details>
-    </div>
-  </div>
-</section>
-
-<section class="sec" aria-labelledby="cierre-titulo">
-  <div class="sec__in">
-    <div class="close">
-      <div>
-        <h2 id="cierre-titulo">Véalo funcionando con un caso de APR</h2>
-        <p>En una reunión en línea le mostramos lecturas, boletas, caja, cobranza y el informe DOH, y le contamos cómo sería la migración de su comité.</p>
-      </div>
-      <div class="close__acts">
-        <a class="one__btn one__btn--primary" href="/p/demostracion.html">Pida una demostración</a>
-        <a class="one__btn one__btn--wa" href="https://wa.me/56948009460?text=Hola%2C%20quiero%20pedir%20una%20demostraci%C3%B3n%20de%20NexoAPR%20para%20nuestro%20comit%C3%A9." rel="noopener">WhatsApp +56 9 4800 9460</a>
-      </div>
-    </div>
-  </div>
-</section>
-
+<script>
+// Carrusel del notebook: cambia de pantalla cada 3,5 s; se detiene con la pestaña oculta y con «movimiento reducido».
+(() => {
+  const box = document.getElementById('nb'); if (!box) return;
+  const imgs = [...box.querySelectorAll('img')], label = document.getElementById('nb-label');
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0, t = 0;
+  const show = (n) => { imgs[i].classList.remove('is-on'); i = n; imgs[i].classList.add('is-on'); label.textContent = imgs[i].dataset.label; };
+  const run = () => { clearInterval(t); if (!reduce && !document.hidden) t = setInterval(() => show((i + 1) % imgs.length), 3500); };
+  box.addEventListener('click', () => { show((i + 1) % imgs.length); run(); });
+  document.addEventListener('visibilitychange', run); run();
+})();
+</script>
 <script>
 // Palabra rotativa bajo el título. Reglas: el texto siempre queda visible (la animación solo hace aparecer la palabra
 // nueva, nunca la deja oculta esperando un temporizador), se detiene con la pestaña en segundo plano y con

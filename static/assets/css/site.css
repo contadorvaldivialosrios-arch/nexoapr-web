@@ -348,3 +348,19 @@ p{line-height:1.6}
 .laptop__screen .demo__win{border-radius:4px;box-shadow:none}
 .laptop__base{height:16px;margin:0 -4%;background:linear-gradient(#cfd8e4,#9aa8bb);border-radius:0 0 14px 14px;position:relative;box-shadow:0 18px 30px rgba(4,14,34,.35)}
 .laptop__base::before{content:"";position:absolute;top:0;left:50%;width:18%;height:6px;margin-left:-9%;background:#8291a6;border-radius:0 0 8px 8px}
+
+/* Notebook con pantallas reales que rotan (06-12-2026). */
+.nb{position:relative;aspect-ratio:16/9;background:#fff;border-radius:4px;overflow:hidden;cursor:pointer}
+.nb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0;transition:opacity .7s ease}
+.nb img.is-on{opacity:1}
+.nb__label{position:absolute;left:10px;bottom:10px;background:rgba(11,36,71,.88);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
+@media(prefers-reduced-motion:reduce){.nb img{transition:none}}
+/* Inicio de una sola pantalla en computador: el contenido largo vive en «Cómo funciona». */
+@media(min-width:1000px){
+  body.page-home .one{min-height:calc(100vh - 75px);display:flex;align-items:center}
+  body.page-home .one h1{font-size:clamp(30px,3.2vw,46px)}
+  body.page-home .one__in{padding:20px 0 30px}
+  body.page-home .footer{display:none}
+  body.page-home .one__legal{display:block}
+}
+.one__legal{display:none;margin-top:18px;font-size:12px;color:#9fb6d6}.one__legal a{color:#c9dcf3}
