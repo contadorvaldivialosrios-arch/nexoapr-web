@@ -3,3 +3,5 @@
 /search  /blog/  301
 /search/*  /blog/  301
 /atom.xml  /rss.xml  301
+/pagar  https://nexoapr-app.pages.dev/socio/  302
+/pagar/  https://nexoapr-app.pages.dev/socio/  302
