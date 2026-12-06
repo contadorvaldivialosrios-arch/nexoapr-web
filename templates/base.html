@@ -93,5 +93,29 @@
   <a aria-label="Facebook NexoAPR" class="floating-social facebook" data-tip="Facebook" href="https://www.facebook.com/nexoapr" rel="noopener" title="Facebook NexoAPR"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4z"/></svg><span class="sr-only">Facebook</span></a>
   <a aria-label="YouTube NexoAPR" class="floating-social youtube" data-tip="YouTube" href="https://www.youtube.com/@NexoAPR" rel="noopener" title="YouTube NexoAPR"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 15l5.19-3L10 9v6m11.56-7.83c.13.47.22 1.1.28 1.9.07.8.1 1.49.1 2.09L22 12c0 2.19-.16 3.8-.44 4.83-.25.9-.83 1.48-1.73 1.73-.47.13-1.33.22-2.65.28-1.3.07-2.49.1-3.59.1L12 19c-4.19 0-6.8-.16-7.83-.44-.9-.25-1.48-.83-1.73-1.73-.13-.47-.22-1.1-.28-1.9-.07-.8-.1-1.49-.1-2.09L2 12c0-2.19.16-3.8.44-4.83.25-.9.83-1.48 1.73-1.73.47-.13 1.33-.22 2.65-.28 1.3-.07 2.49-.1 3.59-.1L12 5c4.19 0 6.8.16 7.83.44.9.25 1.48.83 1.73 1.73z"/></svg><span class="sr-only">YouTube</span></a>
 </div>
+<aside class="isidro" id="isidro" hidden aria-label="Isidro, asistente de NexoAPR">
+  <button class="isidro__close" id="isidro-close" type="button" aria-label="Cerrar">×</button>
+  <img class="isidro__img" src="/assets/img/personajes/isidro.svg" alt="" width="72" height="120">
+  <div class="isidro__msg">
+    <p><b>¡Hola! Soy Isidro.</b> Le doy la bienvenida a NexoAPR. ¿Tiene alguna consulta sobre el sistema para su comité?</p>
+    <div class="isidro__acts">
+      <a class="isidro__btn isidro__btn--wa" href="https://wa.me/56948009460?text=Hola%20Isidro%2C%20tengo%20una%20consulta%20sobre%20NexoAPR%20para%20nuestro%20comit%C3%A9." rel="noopener">Consultar por WhatsApp</a>
+      <a class="isidro__btn" href="/p/demostracion.html">Pedir una demostración</a>
+    </div>
+  </div>
+</aside>
+<script>
+// Isidro saluda una vez por visita, a los 4 s; si lo cierran, no vuelve a aparecer en esta sesión del navegador.
+(() => {
+  const box = document.getElementById('isidro'); if (!box) return;
+  let closed = false; try { closed = sessionStorage.getItem('isidro-cerrado') === '1'; } catch (e) {}
+  if (closed) return;
+  setTimeout(() => { box.hidden = false; requestAnimationFrame(() => box.classList.add('is-in')); }, 4000);
+  document.getElementById('isidro-close').addEventListener('click', () => {
+    box.classList.remove('is-in'); setTimeout(() => { box.hidden = true; }, 250);
+    try { sessionStorage.setItem('isidro-cerrado', '1'); } catch (e) {}
+  });
+})();
+</script>
 </body>
 </html>
