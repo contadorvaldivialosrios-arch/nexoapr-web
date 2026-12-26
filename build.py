@@ -87,8 +87,6 @@ ORG = {
     # Área de servicio, sin dirección física (decisión de Claudio, 26-12-2026).
     "areaServed": [
         {"@type": "Country", "name": "Chile"},
-        {"@type": "AdministrativeArea", "name": "Región de Los Ríos", "containedInPlace": {"@type": "Country", "name": "Chile"}},
-        {"@type": "AdministrativeArea", "name": "Región de Los Lagos", "containedInPlace": {"@type": "Country", "name": "Chile"}},
     ],
     "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "telephone": SITE["phone"],
                      "email": SITE["email"], "areaServed": "CL", "availableLanguage": "es"},
