@@ -72,6 +72,9 @@ def faq_items(body):
     return items
 
 
+FOUNDER = {"@type": "Person", "@id": "https://www.contadorapr.cl/#claudio-aguilar", "name": "Claudio Aguilar S.",
+           "jobTitle": "Contador y fundador", "knowsAbout": ["Comités de Agua Potable Rural", "Servicios Sanitarios Rurales"]}
+# Empresas hermanas del mismo fundador (decisión de Claudio, 26-12-2026): no hay relación de propiedad entre ellas.
 ORG = {
     "@type": "Organization",
     "@id": BASE + "/#org",
@@ -90,8 +93,7 @@ ORG = {
     "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "telephone": SITE["phone"],
                      "email": SITE["email"], "areaServed": "CL", "availableLanguage": "es"},
     "sameAs": SITE["same_as"],
-    "parentOrganization": {"@type": ["AccountingService", "ProfessionalService"], "name": "Contador APR",
-                           "url": "https://www.contadorapr.cl/", "@id": "https://www.contadorapr.cl/#org"},
+    "founder": FOUNDER,
 }
 APP = {
     "@type": "SoftwareApplication",
