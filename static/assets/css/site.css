@@ -377,3 +377,7 @@ p{line-height:1.6}
 .isidro__close{position:absolute;top:-10px;right:-10px;width:26px;height:26px;border-radius:50%;border:0;background:#0b2447;color:#fff;font-size:16px;line-height:1;cursor:pointer}
 @media(max-width:620px){.isidro{right:76px;left:10px;bottom:14px;max-width:none}.isidro__img{width:56px;height:94px}.isidro__msg{font-size:13px;margin-bottom:40px}}
 @media(prefers-reduced-motion:reduce){.isidro{transition:none}}
+/* SEO 26-12-2026: en el celular queda solo WhatsApp flotante (correo y redes siguen en el pie) */
+@media(max-width:620px){.floating-social.email,.floating-social.facebook,.floating-social.youtube{display:none}.floating-social.whatsapp{width:56px;height:56px;border-radius:50%}}
+.ally-note{max-width:760px;margin:0 auto;padding:18px 22px;border:1px solid #d7e2f5;border-radius:14px;background:#f5f8fe;color:#14284b;font-size:15px}
+.ally-note a{color:#1f5ad5;font-weight:700;text-decoration:underline}

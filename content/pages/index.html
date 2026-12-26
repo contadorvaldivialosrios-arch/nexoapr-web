@@ -1,12 +1,12 @@
 <!--
 path: /
-title: NexoAPR | ERP y sistema de gestión para APR y SSR en Chile
-description: Sistema web para comités APR y SSR: lecturas, boletas electrónicas por WhatsApp o correo, cobranza, caja, banco, contabilidad e informe DOH. Pida una demostración.
+title: NexoAPR | Software para APR y SSR: boletas, lecturas y DOH
+description: Software para comités APR y SSR: boletas electrónicas al SII, lecturas en terreno sin conexión, boletas por correo y plan de cuentas DOH. Pida una demo.
 og_description: Lecturas, boletas, cobranza y caja en un solo lugar, y el informe DOH sale solo. Migramos los datos de su comité sin tocar su sistema actual.
 nav: home
 -->
 <div class="intro" id="intro" hidden>
-  <video class="intro__video" id="intro-video" muted playsinline preload="auto" poster="/assets/video/intro-nexoapr.jpg" aria-label="Presentación de NexoAPR: una gota cae sobre el agua y aparece el sistema en un notebook">
+  <video class="intro__video" id="intro-video" muted playsinline preload="none" poster="/assets/video/intro-nexoapr.jpg" aria-label="Presentación de NexoAPR: una gota cae sobre el agua y aparece el sistema en un notebook">
     <source src="/assets/video/intro-nexoapr.mp4" type="video/mp4">
   </video>
   <button class="intro__skip" id="intro-skip" type="button">Saltar intro</button>
@@ -106,8 +106,10 @@ nav: home
   const intro = document.getElementById('intro'), video = document.getElementById('intro-video');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let seen = false; try { seen = sessionStorage.getItem('nexo-intro') === '1'; } catch {}
+  // Internet rural: con ahorro de datos o conexión lenta no se descarga el video (preload="none").
+  const cx = navigator.connection; const slow = !!cx && (cx.saveData || /(^|-)2g|3g/.test(cx.effectiveType || ''));
   const close = () => { if (intro.hidden) return; intro.classList.add('is-out'); try { sessionStorage.setItem('nexo-intro', '1'); } catch {} setTimeout(() => { intro.hidden = true; video.pause(); }, 600); };
-  if (intro && video && !reduce && !seen && !location.hash) {
+  if (intro && video && !reduce && !seen && !slow && !location.hash) {
     intro.hidden = false;
     // Intenta con sonido; si el navegador lo bloquea, la intro sigue en silencio.
     video.muted = false;

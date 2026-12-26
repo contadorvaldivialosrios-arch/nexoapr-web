@@ -46,3 +46,7 @@ image: /assets/img/guia-gestion-digital.webp
 ```
 
 Preguntas frecuentes con `<section class="capr-faq"><h2>Preguntas frecuentes</h2><details><summary>…</summary><p>…</p></details></section>`; fuentes con `<p class="capr-sources">Fuentes: …</p>`. `draft: true` oculta; una fecha futura publica ese día.
+
+## Google Search Console
+
+La forma recomendada es la **propiedad de dominio** verificada con un registro TXT en el DNS de Cloudflare (cubre `www` y sin `www`). Si se prefiere la verificación por etiqueta HTML, pegar el código que entrega Search Console en `google_site_verification` de `site.json` y reconstruir: el build agrega `<meta name="google-site-verification">` en todas las páginas. Vacío, no agrega nada.

@@ -81,10 +81,17 @@ ORG = {
     "logo": BASE + "/favicon.png",
     "email": SITE["email"],
     "telephone": SITE["phone"],
-    "address": {"@type": "PostalAddress", "addressLocality": SITE["city"],
-                "addressRegion": SITE["region"], "addressCountry": "CL"},
+    # Área de servicio, sin dirección física (decisión de Claudio, 26-12-2026).
+    "areaServed": [
+        {"@type": "Country", "name": "Chile"},
+        {"@type": "AdministrativeArea", "name": "Región de Los Ríos", "containedInPlace": {"@type": "Country", "name": "Chile"}},
+        {"@type": "AdministrativeArea", "name": "Región de Los Lagos", "containedInPlace": {"@type": "Country", "name": "Chile"}},
+    ],
+    "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "telephone": SITE["phone"],
+                     "email": SITE["email"], "areaServed": "CL", "availableLanguage": "es"},
     "sameAs": SITE["same_as"],
-    "parentOrganization": {"@type": "Organization", "name": "Contador APR", "url": "https://www.contadorapr.cl/"},
+    "parentOrganization": {"@type": ["AccountingService", "ProfessionalService"], "name": "Contador APR",
+                           "url": "https://www.contadorapr.cl/", "@id": "https://www.contadorapr.cl/#org"},
 }
 APP = {
     "@type": "SoftwareApplication",
@@ -97,8 +104,9 @@ APP = {
     "description": SITE["description"],
     "inLanguage": "es-CL",
     "publisher": {"@id": BASE + "/#org"},
-    "featureList": ["Socios y arranques", "Lecturas y producción", "Facturación y cobranza", "Tesorería, caja y banco",
-                    "Compras e inventario", "Contabilidad, balance de 8 columnas e informe DOH", "Migración controlada"],
+    "featureList": ["Boletas electrónicas al SII, exentas para socios y afectas para usuarios no socios",
+                    "Toma de lecturas en terreno sin conexión", "Envío de boletas por correo",
+                    "Plan de cuentas DOH y reportes en línea", "Facturación y cobranza", "Tesorería, caja y banco"],
 }
 WEBSITE = {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/",
            "name": SITE["name"], "inLanguage": "es-CL", "publisher": {"@id": BASE + "/#org"}}
@@ -122,6 +130,8 @@ def render(*, path, title, description, content, og_description=None, og_type="w
     rep = {
         "title": esc(title), "description": esc(description), "url": esc(url),
         "og_description": esc(og_description or description),
+        "verification": ('<meta name="google-site-verification" content="' + esc(SITE["google_site_verification"]) + '">')
+                        if SITE.get("google_site_verification") else "",
         "og_type": og_type, "og_image": esc(BASE + (image or SITE["og_image"])),
         "robots_meta": robots_meta, "base": BASE, "build": BUILD, "year": YEAR,
         "jsonld": json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/"),
