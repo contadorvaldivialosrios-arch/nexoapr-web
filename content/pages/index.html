@@ -23,10 +23,10 @@ nav: home
     <div class="one__hero">
       <p class="eyebrow">Para la directiva y la secretaria de su APR o SSR</p>
       <h1 id="hero-titulo">Lecturas, boletas, cobranza y caja en un solo lugar, <span>y el informe DOH sale solo</span></h1>
-      <!-- Sin JavaScript (o con «movimiento reducido») se lee la frase completa; el script la cambia por la palabra rotativa. -->
+      <!-- Sin JavaScript (noscript) o con «movimiento reducido» se lee la frase completa; si no, la palabra rotativa. -->
       <p class="one__rotor" id="rotor-linea">
         <span class="one__rotor-label">Un solo sistema para</span>
-        <span class="one__rotor-word" id="rotor">lecturas, boletas, cobranza y caja</span>
+        <span class="one__rotor-word is-word" id="rotor">lecturas</span><noscript><span class="one__rotor-word">, boletas, cobranza y caja</span></noscript>
       </p>
       <p class="one__copy">Se acabaron las planillas sueltas y el cuaderno de caja. Lo que la secretaria registra cada día llega solo a la contabilidad, y la directiva ve en cualquier momento cuánto se recaudó, quién debe y cómo está el banco.</p>
       <div class="one__actions">
@@ -45,11 +45,11 @@ nav: home
       <div class="laptop"><div class="laptop__screen">
       <div class="nb" id="nb" aria-roledescription="carrusel" aria-label="Pantallas reales de NexoAPR con datos ficticios">
         <img src="/assets/img/notebook/panel.webp" alt="NexoAPR: Panel de inicio del comité (datos ficticios)" width="1280" height="720" loading="eager" data-label="Panel de inicio del comité" class="is-on">
-        <img src="/assets/img/notebook/facturacion.webp" alt="NexoAPR: Facturación del mes (datos ficticios)" width="1280" height="720" loading="lazy" data-label="Facturación del mes">
-        <img src="/assets/img/notebook/lecturas.webp" alt="NexoAPR: Ruta de lectura con alerta de consumo (datos ficticios)" width="1280" height="720" loading="lazy" data-label="Ruta de lectura con alerta de consumo">
-        <img src="/assets/img/notebook/caja.webp" alt="NexoAPR: Caja diaria (datos ficticios)" width="1280" height="720" loading="lazy" data-label="Caja diaria">
-        <img src="/assets/img/notebook/morosidad.webp" alt="NexoAPR: Morosidad (datos ficticios)" width="1280" height="720" loading="lazy" data-label="Morosidad">
-        <img src="/assets/img/notebook/cuotas.webp" alt="NexoAPR: Convenios en cuotas (datos ficticios)" width="1280" height="720" loading="lazy" data-label="Convenios en cuotas">
+        <img data-src="/assets/img/notebook/facturacion.webp" alt="NexoAPR: Facturación del mes (datos ficticios)" width="1280" height="720" loading="lazy" data-label="Facturación del mes">
+        <img data-src="/assets/img/notebook/lecturas.webp" alt="NexoAPR: Ruta de lectura con alerta de consumo (datos ficticios)" width="1280" height="720" loading="lazy" data-label="Ruta de lectura con alerta de consumo">
+        <img data-src="/assets/img/notebook/caja.webp" alt="NexoAPR: Caja diaria (datos ficticios)" width="1280" height="720" loading="lazy" data-label="Caja diaria">
+        <img data-src="/assets/img/notebook/morosidad.webp" alt="NexoAPR: Morosidad (datos ficticios)" width="1280" height="720" loading="lazy" data-label="Morosidad">
+        <img data-src="/assets/img/notebook/cuotas.webp" alt="NexoAPR: Convenios en cuotas (datos ficticios)" width="1280" height="720" loading="lazy" data-label="Convenios en cuotas">
         <span class="nb__label" id="nb-label">Panel de inicio del comité</span>
       </div>
       </div><div class="laptop__base" aria-hidden="true"></div></div>
@@ -64,9 +64,12 @@ nav: home
 (() => {
   const box = document.getElementById('nb'); if (!box) return;
   const imgs = [...box.querySelectorAll('img')], label = document.getElementById('nb-label');
+  // Las pantallas 2 a 6 se piden recién cuando la página terminó de cargar, para no competir con la portada.
+  const fill = () => imgs.forEach((im) => { if (im.dataset.src) { im.src = im.dataset.src; im.removeAttribute('data-src'); } });
+  if (document.readyState === 'complete') fill(); else window.addEventListener('load', fill, { once: true });
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let i = 0, t = 0;
-  const show = (n) => { imgs[i].classList.remove('is-on'); i = n; imgs[i].classList.add('is-on'); label.textContent = imgs[i].dataset.label; };
+  const show = (n) => { if (imgs[n].dataset.src) fill(); imgs[i].classList.remove('is-on'); i = n; imgs[i].classList.add('is-on'); label.textContent = imgs[i].dataset.label; };
   const run = () => { clearInterval(t); if (!reduce && !document.hidden) t = setInterval(() => show((i + 1) % imgs.length), 3500); };
   box.addEventListener('click', () => { show((i + 1) % imgs.length); run(); });
   document.addEventListener('visibilitychange', run); run();
@@ -79,7 +82,9 @@ nav: home
 (() => {
   const rotor = document.getElementById('rotor');
   if (!rotor) return;
-  const frase = rotor.textContent;
+  // La primera palabra viene en el HTML con la misma altura que la animación (evita el salto de diseño, CLS);
+  // sin JavaScript, <noscript> completa la frase; con «movimiento reducido» se muestra la frase completa.
+  const frase = 'lecturas, boletas, cobranza y caja';
   const words = ['lecturas', 'boletas', 'cobranza', 'caja', 'convenios', 'banco', 'informe DOH'];
   const reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   let i = 0, timer = 0;
@@ -125,6 +130,7 @@ nav: home
 })();
 (() => {
   const tabs = [...document.querySelectorAll('.one__tabs [role=tab]')];
+  if (!tabs.length || !document.getElementById('consulta')) return; // portada de una pantalla: sin pestañas ni formulario
   const show = (name) => tabs.forEach((t) => {
     const on = t.id === 't-' + name;
     t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
